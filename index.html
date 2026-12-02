@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PRAXIS School · Aprendé a diseñar en Tiendanube</title>
-<meta name="description" content="Un sistema de CSS + HTML en el pie de página, armado para que lo manejes vos. Aprendé a diseñar tiendas Tiendanube a medida, paso a paso.">
+<meta name="description" content="Un sistema armado para que lo manejes vos. Aprendé a diseñar tiendas Tiendanube a medida, paso a paso.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -301,10 +301,20 @@ svg.ps-i{width:20px;height:20px;flex:none}
 .ps-flota{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 .ps-flota svg{width:30px;height:30px;color:#fff}
 
+
+/* pasos de la tarjeta */
+.ps-pasos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center}
+.ps-pasos li{display:flex;align-items:center;gap:12px;border:1px solid var(--linea);border-radius:12px;padding:16px 16px;font-size:15px;font-weight:500;color:var(--gris2);background:#fff;transition:color .4s,border-color .4s,background .4s}
+.ps-pasos li::before{content:"";width:22px;height:22px;border-radius:50%;flex:none;border:1.5px solid var(--linea);background:#fff center/12px no-repeat;transition:all .4s}
+.ps-pasos li.on{color:var(--navy);border-color:var(--acento);background:var(--fondo)}
+.ps-pasos li.on::before{border-color:var(--verde);background-color:var(--verde);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ps-desliza{display:none}
+
 /* ---------- responsive ---------- */
 @media (max-width:1023px){
-  .ps-partes,.ps-packs{grid-template-columns:1fr;max-width:560px}
-  .ps-packs{margin-left:auto;margin-right:auto;gap:34px}
+  .ps-partes{grid-template-columns:1fr;max-width:560px}
+  .ps-packs{gap:14px}
+  .ps-pack{padding:16px}
   .ps-mods{grid-template-columns:1fr 1fr}
   .ps-arma{grid-template-columns:1fr;gap:14px}
   .ps-vista{order:-1}
@@ -328,7 +338,14 @@ svg.ps-i{width:20px;height:20px;flex:none}
   .ps-h2{font-size:29px}
   .ps-intro{font-size:16px}
   .ps-mods{grid-template-columns:1fr}
-  .ps-cod{height:270px}
+  .ps-pasos{gap:8px}
+  .ps-pasos li{padding:11px 10px;font-size:13px;gap:8px}
+  .ps-pasos li::before{width:18px;height:18px;background-size:10px}
+  /* packs uno al lado del otro: se deslizan */
+  .ps-packs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:36px -16px 0;padding:18px 16px 8px;scrollbar-width:none}
+  .ps-packs::-webkit-scrollbar{display:none}
+  .ps-pack{flex:0 0 84%;scroll-snap-align:center}
+  .ps-desliza{display:block;text-align:center;font-size:13px;color:var(--claro);margin-top:10px}
   .ps-cod pre{font-size:12px;padding:16px}
   .ps-vista{min-height:0;padding:40px 26px 26px}
   .pc{width:200px}
@@ -371,7 +388,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
     <div class="ps-port-in">
       <div class="ps-eyebrow">PRAXIS School · Diseño para Tiendanube</div>
       <h1>Aprendé a diseñar tiendas que no parecen Tiendanube.<span>Con un sistema que armé para que lo manejes vos.</span></h1>
-      <p class="ps-sub">CSS + HTML en el pie de página, paso a paso y con la IA de tu lado. Sin saber programar y sin depender de apps.</p>
+      <p class="ps-sub">Una guía paso a paso para diseñar tiendas a medida en Tiendanube. Sin saber programar y sin depender de apps.</p>
       <div class="ps-ctas">
         <a class="ps-btn ps-btn-blanco" href="#demo">Mirá cómo quedan</a>
         <a class="ps-btn ps-btn-linea" data-wa="Hola Mateo, quiero info de PRAXIS School" href="#"><svg class="ps-i"><use href="#i-wa"/></svg>Hablar conmigo</a>
@@ -448,91 +465,8 @@ svg.ps-i{width:20px;height:20px;flex:none}
   </div>
 </section>
 
-<!-- 3 · WOW: ASÍ SE ARMA -->
-<section class="ps-sec ps-oscuro">
-  <div class="ps-wrap">
-    <div class="ps-rev">
-      <div class="ps-kick">Así se arma</div>
-      <h2 class="ps-h2">Unas líneas de código. <em>Otra tienda.</em></h2>
-      <p class="ps-intro">Esto es lo que vas a aprender a hacer: cada línea cambia algo que se ve. Mirá cómo una tarjeta de producto común pasa a ser de marca.</p>
-    </div>
-    <div class="ps-arma ps-rev">
-      <div class="ps-cod">
-        <div class="ps-cod-tabs"><span class="on" id="ps-tab-css">Edición avanzada · CSS</span><span id="ps-tab-html">Pie de página · HTML</span></div>
-        <pre id="ps-pre"></pre>
-      </div>
-      <div class="ps-vista">
-        <span class="ps-vista-et">Así se ve</span>
-        <div class="pc" id="ps-pc">
-          <div class="pc-foto"><span class="pc-badge">-20%</span><svg><use href="#i-remera"/></svg></div>
-          <div class="pc-info">
-            <div class="pc-nombre">Remera básica</div>
-            <div class="pc-precio">$19.200<s>$24.000</s></div>
-            <div class="pc-cuotas">3 cuotas sin interés de $6.400</div>
-            <div class="pc-btn">Comprar</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 4 · EL SISTEMA -->
-<section class="ps-sec">
-  <div class="ps-wrap">
-    <div class="ps-rev">
-      <div class="ps-kick">El sistema</div>
-      <h2 class="ps-h2">Lo armé <em>para que lo manejes vos</em></h2>
-      <p class="ps-intro">No es una lista de trucos sueltos. Es un sistema ordenado, pensado desde cero para el curso: lo aprendés una vez y lo repetís en cada web.</p>
-    </div>
-    <div class="ps-partes ps-rev">
-      <div class="ps-parte">
-        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15" cy="7.5" r="1.2"/></g></svg></div>
-        <h3>CSS: cambiás cómo se ve todo</h3>
-        <p>Tipografías, colores, botones, tarjetas y espacios. Desde la Edición avanzada de CSS, sin tocar la plantilla.</p>
-      </div>
-      <div class="ps-parte">
-        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15h18M8 18h3"/></g></svg></div>
-        <h3>HTML en el pie: sumás lo que no trae</h3>
-        <p>Cintas que corren, beneficios, reseñas, preguntas, pop-ups. Bloques nuevos que la plantilla no tiene.</p>
-      </div>
-      <div class="ps-parte">
-        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M18.5 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></g></svg></div>
-        <h3>Prompts: la IA escribe, vos decidís</h3>
-        <p>Pedidos listos para Claude o ChatGPT, para que el código salga bien a la primera y vos te enfoques en diseñar.</p>
-      </div>
-    </div>
-    <div class="ps-sello ps-rev">
-      <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></svg>
-      <p><b>Estable y tuyo.</b> No depende de apps mensuales ni de que yo lo actualice: lo copiás, lo adaptás a cada marca y funciona.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 5 · QUÉ VAS A APRENDER -->
-<section class="ps-sec ps-oscuro">
-  <div class="ps-wrap">
-    <div class="ps-rev">
-      <div class="ps-kick">Qué vas a aprender</div>
-      <h2 class="ps-h2">De la plantilla en blanco <em>a una web de marca</em></h2>
-      <p class="ps-intro">En orden, bloque por bloque, con la misma tienda de práctica de punta a punta.</p>
-    </div>
-    <div class="ps-mods ps-rev">
-      <div class="ps-mod"><span class="ps-num">01</span><div><h3>Cómo piensa una web que vende</h3><p>Qué mira primero la gente y por qué un bloque va antes que otro.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">02</span><div><h3>Tiendanube por dentro</h3><p>Dónde va cada cosa: Edición avanzada de CSS y pie de página.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">03</span><div><h3>CSS: la plantilla a tu gusto</h3><p>Tipografías, colores, botones y tarjetas con identidad.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">04</span><div><h3>HTML: bloques nuevos</h3><p>Banner, cintas que corren, beneficios, reseñas y preguntas.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">05</span><div><h3>Ficha de producto</h3><p>Cuotas, garantías y descripciones que acompañan la compra.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">06</span><div><h3>Pop-ups y extras</h3><p>Avisos, contadores y detalles que hacen que la web se sienta viva.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">07</span><div><h3>Celular primero</h3><p>Que se vea perfecta en el teléfono, que es donde compra la gente.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">08</span><div><h3>Peso y velocidad</h3><p>Más bloques es más peso: cómo sumar sin que la web se ponga lenta.</p></div></div>
-      <div class="ps-mod"><span class="ps-num">09</span><div><h3>Prompts para la IA</h3><p>Cómo pedirle el código para que salga bien a la primera.</p></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- 6 · COMENTARIOS -->
-<section class="ps-sec">
+<section class="ps-sec" style="background:var(--fondo)">
   <div class="ps-wrap">
     <div class="ps-coment-cab ps-rev">
       <div>
@@ -560,11 +494,94 @@ svg.ps-i{width:20px;height:20px;flex:none}
   </div>
 </section>
 
-<!-- 7 · TABLA -->
+<!-- 5 · QUÉ VAS A APRENDER -->
+<section class="ps-sec ps-oscuro">
+  <div class="ps-wrap">
+    <div class="ps-rev">
+      <div class="ps-kick">Qué vas a aprender</div>
+      <h2 class="ps-h2">De la plantilla en blanco <em>a una web de marca</em></h2>
+      <p class="ps-intro">En orden, bloque por bloque, con una tienda de práctica de punta a punta.</p>
+    </div>
+    <div class="ps-mods ps-rev">
+      <div class="ps-mod"><span class="ps-num">01</span><div><h3>Cómo piensa una web que vende</h3><p>Qué mira primero la gente y por qué un bloque va antes que otro.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">02</span><div><h3>Tiendanube por dentro</h3><p>Dónde se cambia cada cosa y qué no conviene tocar.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">03</span><div><h3>Tu estilo en toda la tienda</h3><p>Tipografías, colores, botones y tarjetas con identidad.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">04</span><div><h3>Bloques que la plantilla no trae</h3><p>Banner, cintas que corren, beneficios, reseñas y preguntas.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">05</span><div><h3>Ficha de producto</h3><p>Cuotas, garantías y descripciones que acompañan la compra.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">06</span><div><h3>Pop-ups y extras</h3><p>Avisos, contadores y detalles que hacen que la web se sienta viva.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">07</span><div><h3>Celular primero</h3><p>Que se vea perfecta en el teléfono, que es donde compra la gente.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">08</span><div><h3>Peso y velocidad</h3><p>Más bloques es más peso: cómo sumar sin que la web se ponga lenta.</p></div></div>
+      <div class="ps-mod"><span class="ps-num">09</span><div><h3>Tu web terminada</h3><p>Revisión final, detalle por detalle, antes de mostrarla.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- D · LO QUE VAS A PODER CREAR -->
+<section class="ps-sec">
+  <div class="ps-wrap">
+    <div class="ps-rev">
+      <div class="ps-kick">Lo que vas a poder crear</div>
+      <h2 class="ps-h2">De una tarjeta común <em>a una de marca</em></h2>
+      <p class="ps-intro">Así cambia un solo producto cuando sabés qué tocar. Ahora imaginalo en toda tu tienda.</p>
+    </div>
+    <div class="ps-arma ps-rev">
+      <ul class="ps-pasos" id="ps-pasos">
+        <li>Bordes suaves</li><li>Sombra que la despega</li><li>El color de la marca</li><li>Tipografía propia</li>
+        <li>Un precio que manda</li><li>Etiqueta de descuento</li><li>Cuotas a la vista</li><li>Un botón que invita a tocar</li>
+      </ul>
+      <div class="ps-vista">
+        <span class="ps-vista-et">Así se ve</span>
+        <div class="pc" id="ps-pc">
+          <div class="pc-foto"><span class="pc-badge">-20%</span><svg><use href="#i-remera"/></svg></div>
+          <div class="pc-info">
+            <div class="pc-nombre">Remera básica</div>
+            <div class="pc-precio">$19.200<s>$24.000</s></div>
+            <div class="pc-cuotas">3 cuotas sin interés de $6.400</div>
+            <div class="pc-btn">Comprar</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D · LO ÚNICO QUE NECESITÁS -->
 <section class="ps-sec" style="background:var(--fondo)">
   <div class="ps-wrap">
-    <div class="ps-kick">Comparalos</div>
-    <h2 class="ps-h2">Qué incluye <em>cada curso</em></h2>
+    <div class="ps-rev">
+      <div class="ps-kick">Lo único que necesitás</div>
+      <h2 class="ps-h2">Tres cosas. <em>Nada más.</em></h2>
+      <p class="ps-intro">No hace falta saber programar ni haber estudiado diseño. Armé un sistema para que lo manejes vos, desde cero.</p>
+    </div>
+    <div class="ps-partes ps-rev">
+      <div class="ps-parte">
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></g></svg></div>
+        <h3>Una guía</h3>
+        <p>Este curso: paso a paso, en orden, con una tienda de práctica de punta a punta.</p>
+      </div>
+      <div class="ps-parte">
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9l1.5-5h13L20 9"/><path d="M4 9h16v2a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 11z"/><path d="M5 13v8h14v-8M10 21v-5h4v5"/></g></svg></div>
+        <h3>Una tienda en Tiendanube</h3>
+        <p>La tuya, la de un cliente o una de prueba. Ahí vas a practicar todo.</p>
+      </div>
+      <div class="ps-parte">
+        <div class="ps-ico"><svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></g></svg></div>
+        <h3>Ganas de aprender</h3>
+        <p>El resto te lo enseño yo. Y si te trabás, lo vemos juntos.</p>
+      </div>
+    </div>
+    <div class="ps-sello ps-rev">
+      <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></svg>
+      <p><b>Lo aprendés una vez, lo usás siempre.</b> Sin apps mensuales: lo adaptás a cada marca y lo repetís en cada web.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · TABLA -->
+<section class="ps-sec">
+  <div class="ps-wrap">
+    <div class="ps-kick">Antes de elegir</div>
+    <h2 class="ps-h2">Las diferencias <em>entre los tres</em></h2>
     <div class="ps-tabla-caja">
       <table class="ps-tabla">
         <thead><tr><th></th><th>Básico<small>$500.000</small></th><th>Pro<small>$700.000</small></th><th>Integral<small>$1.200.000</small></th></tr></thead>
@@ -577,18 +594,18 @@ svg.ps-i{width:20px;height:20px;flex:none}
 <!-- 8 · PACKS + WHATSAPP -->
 <section class="ps-final" id="packs">
   <div class="ps-wrap">
-    <div class="ps-kick">Elegí el tuyo</div>
-    <h2 class="ps-h2">Elegí tu curso <em>y hablamos</em></h2>
-    <p class="ps-intro">Tocás el botón y me escribís directo por WhatsApp. Te cuento todo y vemos cuál te conviene según lo que hacés hoy.</p>
+    <div class="ps-kick">Qué podés llegar a crear</div>
+    <h2 class="ps-h2">Si lo podés imaginar, <em>lo podés crear.</em></h2>
+    <p class="ps-intro">Banners que frenan el dedo, bloques que ninguna plantilla trae y una tienda que se siente de marca. Elegí cómo arrancar y me escribís por WhatsApp.</p>
 
-    <div class="ps-packs">
+    <div class="ps-packs" id="ps-packs">
       <article class="ps-pack">
         <div class="ps-video"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video · Básico</b><small>Qué vas a aprender</small></div>
-        <div><small class="ps-et">Para arrancar</small><h3>Básico</h3><p class="ps-para">El sistema completo de CSS + HTML en el pie.</p></div>
+        <div><small class="ps-et">Para arrancar</small><h3>Básico</h3><p class="ps-para">La guía completa, de la plantilla a la web de marca.</p></div>
         <div><div class="ps-monto">$500.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Los 9 módulos, de la plantilla a la web de marca</li>
-          <li><svg><use href="#i-check"/></svg>Prompts listos para la IA</li>
+          <li><svg><use href="#i-check"/></svg>Tienda de práctica de punta a punta</li>
           <li><svg><use href="#i-check"/></svg>Comunidad de alumnos</li>
           <li><svg><use href="#i-check"/></svg>1 Meet conmigo en el mes</li>
         </ul>
@@ -598,7 +615,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
       <article class="ps-pack ps-pack-top">
         <span class="ps-cinta">El más elegido</span>
         <div class="ps-video"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video · Pro</b><small>Qué vas a aprender</small></div>
-        <div><small class="ps-et">Todo el Básico +</small><h3>Pro</h3><p class="ps-para">El sistema más las automatizaciones para armar más rápido.</p></div>
+        <div><small class="ps-et">Todo el Básico +</small><h3>Pro</h3><p class="ps-para">Todo el Básico más automatizaciones para armar más rápido.</p></div>
         <div><div class="ps-monto">$700.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Todo lo del Básico</li>
@@ -622,6 +639,8 @@ svg.ps-i{width:20px;height:20px;flex:none}
       </article>
     </div>
 
+    <p class="ps-desliza">Deslizá para ver los tres</p>
+
     <div class="ps-yo">
       <div class="ps-av"><img src="logo-navy.png" alt=""></div>
       <p><b>Te respondo yo, Mateo.</b> Tengo equipo para las webs, pero los mensajes de los cursos los contesto yo, personalmente.</p>
@@ -637,8 +656,8 @@ svg.ps-i{width:20px;height:20px;flex:none}
       <h2 class="ps-h2">Lo que <em>siempre me preguntan</em></h2>
     </div>
     <div class="ps-faq">
-      <details><summary>¿Necesito saber programar?<svg><use href="#i-mas"/></svg></summary><p>No. Te enseño a leer lo justo para entender qué cambia cada parte, y a pedirle el código a la IA con prompts que ya funcionan.</p></details>
-      <details><summary>¿Qué necesito para empezar?<svg><use href="#i-mas"/></svg></summary><p>Una tienda en Tiendanube para practicar, una cuenta gratis de Claude o ChatGPT y ganas de hacerlo bien.</p></details>
+      <details><summary>¿Necesito saber programar?<svg><use href="#i-mas"/></svg></summary><p>No. Arrancás desde cero y te llevo paso a paso, en orden, hasta tener la web terminada.</p></details>
+      <details><summary>¿Qué necesito para empezar?<svg><use href="#i-mas"/></svg></summary><p>La guía, una tienda en Tiendanube (puede ser de prueba) y ganas de aprender. Nada más.</p></details>
       <details><summary>¿Cómo pago y cuándo empiezo?<svg><use href="#i-mas"/></svg></summary><p>Me escribís por WhatsApp, pagás el total por transferencia o link de pago y te doy de alta con tu mail. Entrás a los videos ese mismo día.</p></details>
       <details><summary>¿Cómo son los Meets?<svg><use href="#i-mas"/></svg></summary><p>Son videollamadas conmigo dentro del mes, para resolver dudas de tus webs. Las fechas las aviso en el grupo.</p></details>
       <details><summary>¿Puedo pasar de un curso a otro?<svg><use href="#i-mas"/></svg></summary><p>Sí. Escribime y vemos cómo pasar al siguiente.</p></details>
@@ -659,10 +678,10 @@ svg.ps-i{width:20px;height:20px;flex:none}
 
   /* ---- tabla ---- */
   var F=[
-    ['g','El sistema'],
-    ['Los 9 módulos: CSS + HTML en el pie',1,1,1],
+    ['g','El curso'],
+    ['Los 9 módulos, de cero a web de marca',1,1,1],
     ['Tienda de práctica de punta a punta',1,1,1],
-    ['Prompts listos para Claude y ChatGPT',1,1,1],
+    ['Material de apoyo en cada módulo',1,1,1],
     ['Peso y velocidad de la web',1,1,1],
     ['Automatizaciones',0,1,1],
     ['g','Para trabajar con clientes'],
@@ -708,43 +727,18 @@ svg.ps-i{width:20px;height:20px;flex:none}
   }
   if(IO){ var bo=new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){o.disconnect(); setTimeout(barrido,600);} },{threshold:.5}); bo.observe(cmp); }
 
-  /* ---- WOW 2: así se arma (código que se escribe) ---- */
-  var pre=document.getElementById('ps-pre'), pc=document.getElementById('ps-pc');
-  var tCss=document.getElementById('ps-tab-css'), tHtml=document.getElementById('ps-tab-html');
-  var PASOS=[
-    {tab:'css', l:'<span class="c">/* 1. Tarjeta con bordes suaves */</span>', p:'<span class="s">.producto</span> { <span class="p">border-radius</span>: <span class="t">18px</span>; }', k:'s1'},
-    {tab:'css', l:'<span class="c">/* 2. Sombra que la despega */</span>', p:'<span class="s">.producto</span> { <span class="p">box-shadow</span>: <span class="t">0 24px 50px #0002</span>; }', k:'s2'},
-    {tab:'css', l:'<span class="c">/* 3. Fondo con el color de la marca */</span>', p:'<span class="s">.producto-foto</span> { <span class="p">background</span>: <span class="t">#E2D6C3</span>; }', k:'s3'},
-    {tab:'css', l:'<span class="c">/* 4. Tipografía propia */</span>', p:'<span class="s">.producto</span> { <span class="p">font-family</span>: <span class="t">Poppins</span>; }', k:'s4'},
-    {tab:'css', l:'<span class="c">/* 5. El precio manda */</span>', p:'<span class="s">.precio</span> { <span class="p">font-weight</span>: <span class="t">700</span>; }', k:'s5'},
-    {tab:'html', l:'<span class="c">&lt;!-- 6. Etiqueta de descuento --&gt;</span>', p:'<span class="s">&lt;span</span> <span class="p">class</span>=<span class="t">"etiqueta"</span><span class="s">&gt;</span>-20%<span class="s">&lt;/span&gt;</span>', k:'s6'},
-    {tab:'html', l:'<span class="c">&lt;!-- 7. Cuotas a la vista --&gt;</span>', p:'<span class="s">&lt;p</span> <span class="p">class</span>=<span class="t">"cuotas"</span><span class="s">&gt;</span>3 cuotas sin interés<span class="s">&lt;/p&gt;</span>', k:'s7'},
-    {tab:'css', l:'<span class="c">/* 8. Botón que invita a tocar */</span>', p:'<span class="s">.boton</span> { <span class="p">background</span>: <span class="t">#141414</span>; }', k:'s8'}
-  ];
-  function textoPlano(html){ var d=document.createElement('div'); d.innerHTML=html; return d.textContent; }
-  var hecho='', corriendo=false;
-  function escribir(html, cb){
-    // escribe letra por letra sobre el texto plano y al final pone la versión con colores
-    var plano=textoPlano(html), n=0;
-    (function f(){
-      n+= plano.length>40?2:1;
-      pre.innerHTML=hecho+escapar(plano.slice(0,n))+'<span class="ps-cursor"></span>'; pre.scrollTop=pre.scrollHeight;
-      if(n<plano.length) setTimeout(f,22); else { hecho+=html+'\n'; pre.innerHTML=hecho+'<span class="ps-cursor"></span>'; cb(); }
-    })();
-  }
-  function escapar(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-  function tab(t){ tCss.classList.toggle('on',t==='css'); tHtml.classList.toggle('on',t==='html'); }
+  /* ---- WOW 2: la tarjeta se arma paso a paso (sin código) ---- */
+  var pc=document.getElementById('ps-pc'), lis=[].slice.call(document.querySelectorAll('#ps-pasos li')), corriendo=false;
   function ciclo(){
-    corriendo=true; hecho=''; pc.className='pc'; pre.innerHTML='<span class="ps-cursor"></span>';
-    var i=0;
+    corriendo=true; pc.className='pc'; lis.forEach(function(l){l.className='';});
+    var k=0;
     (function sig(){
-      if(i>=PASOS.length){ setTimeout(ciclo,3200); return; }
-      var s=PASOS[i]; tab(s.tab);
-      escribir(s.l,function(){ escribir(s.p,function(){ pc.classList.add(s.k); hecho+='\n'; i++; setTimeout(sig,650); }); });
+      if(k>=lis.length){ setTimeout(ciclo,3200); return; }
+      lis[k].className='on'; pc.classList.add('s'+(k+1)); k++; setTimeout(sig,1100);
     })();
   }
-  if(calma){ hecho=PASOS.map(function(s){return s.l+'\n'+s.p+'\n';}).join('\n'); pre.innerHTML=hecho; PASOS.forEach(function(s){pc.classList.add(s.k);}); }
-  else if(IO){ var co=new IntersectionObserver(function(es,o){ if(es[0].isIntersecting&&!corriendo){o.disconnect(); ciclo();} },{threshold:.35}); co.observe(pre); }
+  if(calma){ lis.forEach(function(l,k){l.className='on'; pc.classList.add('s'+(k+1));}); }
+  else if(IO){ var co=new IntersectionObserver(function(es,o){ if(es[0].isIntersecting&&!corriendo){o.disconnect(); setTimeout(ciclo,500);} },{threshold:.35}); co.observe(pc); }
   else ciclo();
 
   /* ---- carrusel de comentarios ---- */
