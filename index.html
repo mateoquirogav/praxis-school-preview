@@ -252,7 +252,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
 .ps-tabla thead th{background:var(--degrade);color:#fff;font-weight:600;font-size:15px}
 .ps-tabla thead th small{display:block;font-weight:300;color:var(--claro);font-size:13px}
 .ps-tabla .ps-g td{background:var(--degrade);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#fff;padding:13px 18px;border-bottom:0}
-.ps-tabla td.ps-top{background:#F7FAFD}
+.ps-tabla td.ps-tdpro{background:#F7FAFD}
 .ps-si{display:inline-flex;width:26px;height:26px;border-radius:50%;background:#e9f7ef;color:var(--verde);align-items:center;justify-content:center}
 .ps-si svg{width:15px;height:15px}
 .ps-no{display:inline-flex;width:26px;height:26px;align-items:center;justify-content:center;color:#c6cfdc}
@@ -277,6 +277,10 @@ svg.ps-i{width:20px;height:20px;flex:none}
 .ps-pack h3{font-size:22px;font-weight:600;line-height:1.2;margin-top:4px}
 .ps-pack .ps-para{font-size:14px;font-weight:300;color:var(--gris);margin-top:4px}
 .ps-monto{font-size:34px;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.ps-antes s{color:#D92D20;font-size:21px;font-weight:500;text-decoration-color:#D92D20;text-decoration-thickness:2px}
+.ps-rojo-claro{color:#FF8A80;text-decoration-color:#FF5A4F;text-decoration-thickness:2px}
+.ps-preventa{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gris2);margin:8px 0 2px}
+.ps-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ps-nota{font-size:13px;font-weight:300;color:var(--gris)}
 .ps-pack ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14px;font-weight:300;color:var(--gris)}
 .ps-pack li{display:flex;gap:10px;align-items:flex-start}
@@ -393,7 +397,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
         <a class="ps-btn ps-btn-blanco" href="#demo">Mirá cómo quedan</a>
         <a class="ps-btn ps-btn-linea" data-wa="Hola Mateo, quiero info de PRAXIS School" href="#"><svg class="ps-i"><use href="#i-wa"/></svg>Hablar conmigo</a>
       </div>
-      <p class="ps-desde">Preventa del Básico <b>$450.000</b> · después $500.000 · pago único</p>
+      <p class="ps-desde">Preventa del Básico <s class="ps-rojo-claro">$500.000</s> <b>$450.000</b> · pago único</p>
     </div>
   </div>
 </header>
@@ -584,7 +588,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
     <h2 class="ps-h2">Las diferencias <em>entre los tres</em></h2>
     <div class="ps-tabla-caja">
       <table class="ps-tabla">
-        <thead><tr><th></th><th>Básico<small>Preventa $450.000</small></th><th>Pro<small>$700.000</small></th><th>Integral<small>$1.200.000</small></th></tr></thead>
+        <thead><tr><th></th><th>Básico<small><s class="ps-rojo-claro">$500.000</s> $450.000</small><small>Preventa · pago único</small></th><th>Pro<small>$690.000</small><small>Pago único</small></th><th>Integral<small>$1.200.000</small><small>Pago único</small></th></tr></thead>
         <tbody id="ps-filas"></tbody>
       </table>
     </div>
@@ -600,9 +604,8 @@ svg.ps-i{width:20px;height:20px;flex:none}
 
     <div class="ps-packs" id="ps-packs">
       <article class="ps-pack">
-        <div class="ps-video"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video · Básico</b><small>Qué vas a aprender</small></div>
         <div><small class="ps-et">Para arrancar</small><h3>Básico</h3><p class="ps-para">La guía completa, de la plantilla a la web de marca.</p></div>
-        <div><div class="ps-monto">$450.000</div><div class="ps-nota"><b>Preventa</b> · después $500.000 · pago único</div></div>
+        <div><div class="ps-antes"><span class="ps-oculto">Precio final </span><s>$500.000</s></div><div class="ps-preventa">Preventa</div><div class="ps-monto">$450.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Los 9 módulos, de la plantilla a la web de marca</li>
           <li><svg><use href="#i-check"/></svg>Tienda de práctica de punta a punta</li>
@@ -614,9 +617,8 @@ svg.ps-i{width:20px;height:20px;flex:none}
 
       <article class="ps-pack ps-pack-top">
         <span class="ps-cinta">El más elegido</span>
-        <div class="ps-video"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video · Pro</b><small>Qué vas a aprender</small></div>
         <div><small class="ps-et">Todo el Básico +</small><h3>Pro</h3><p class="ps-para">Todo el Básico más automatizaciones para armar más rápido.</p></div>
-        <div><div class="ps-monto">$700.000</div><div class="ps-nota">Pago único</div></div>
+        <div><div class="ps-monto">$690.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
           <li><svg><use href="#i-check"/></svg>Todo lo del Básico</li>
           <li><svg><use href="#i-check"/></svg>Automatizaciones</li>
@@ -626,7 +628,6 @@ svg.ps-i{width:20px;height:20px;flex:none}
       </article>
 
       <article class="ps-pack">
-        <div class="ps-video"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video · Integral</b><small>Qué incluye</small></div>
         <div><small class="ps-et">Todo el Pro +</small><h3>Integral</h3><p class="ps-para">Para trabajar con clientes como un estudio.</p></div>
         <div><div class="ps-monto">$1.200.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
@@ -697,7 +698,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
   F.forEach(function(f){
     if(f[0]==='g'){h+='<tr class="ps-g"><td colspan="4">'+f[1]+'</td></tr>';return;}
     h+='<tr class="ps-r"><td colspan="4">'+f[0]+'</td></tr>';
-    h+='<tr class="ps-f"><td>'+f[0]+'</td><td>'+c(f[1])+'</td><td class="ps-top">'+c(f[2])+'</td><td>'+c(f[3])+'</td></tr>';
+    h+='<tr class="ps-f"><td>'+f[0]+'</td><td>'+c(f[1])+'</td><td class="ps-tdpro">'+c(f[2])+'</td><td>'+c(f[3])+'</td></tr>';
   });
   document.getElementById('ps-filas').innerHTML=h;
 
