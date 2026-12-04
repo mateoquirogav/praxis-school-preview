@@ -225,6 +225,17 @@ svg.ps-i{width:20px;height:20px;flex:none}
 .ps-coment-cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
 .ps-coment-cab .ps-cita{font-size:24px;font-weight:300;line-height:1.4;color:var(--navy);border-left:3px solid var(--acento);padding-left:22px}
 .ps-coment-cab .ps-cita b{font-weight:600}
+.ps-webs{overflow:hidden}
+.ps-cinta-webs{margin-top:44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ps-cinta-pista{display:flex;gap:22px;width:max-content;animation:ps-cinta-webs 60s linear infinite}
+.ps-tel{flex:none;width:200px;border-radius:26px;padding:7px;background:#0D1A30;box-shadow:0 18px 40px rgba(13,26,48,.22)}
+.ps-tel img{display:block;width:100%;height:auto;border-radius:20px}
+@keyframes ps-cinta-webs{to{transform:translateX(calc(-50% - 11px))}}
+.ps-pedidos{columns:3;column-gap:18px;margin-top:44px}
+.ps-pedido{break-inside:avoid;margin:0 0 18px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 0 var(--linea),0 14px 34px rgba(13,26,48,.10)}
+.ps-pedido img{display:block;width:100%;height:auto}
+.ps-pedidos-mas{display:none;margin:4px auto 0;font:500 15px Poppins,sans-serif;color:var(--navy);background:#fff;border:1px solid var(--linea);border-radius:999px;padding:12px 22px;cursor:pointer}
+.ps-pedidos-nota{text-align:center;font-size:13px;font-weight:300;color:var(--gris);margin-top:14px}
 .ps-car{position:relative;margin-top:48px}
 .ps-car-pista{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}
 .ps-car-pista::-webkit-scrollbar{display:none}
@@ -324,6 +335,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
   .ps-vista{order:-1}
   .ps-coment-cab{grid-template-columns:1fr;gap:24px}
   .ps-rv{flex-basis:calc((100% - 36px)/3)}
+  .ps-pedidos{columns:2}
 }
 @media (max-width:760px){
   .ps-wrap{padding:0 16px}
@@ -355,6 +367,13 @@ svg.ps-i{width:20px;height:20px;flex:none}
   .pc{width:200px}
   .ps-coment-cab .ps-cita{font-size:20px}
   .ps-rv{flex-basis:72%}
+  .ps-pedidos{columns:1}
+  .ps-tel{width:150px;border-radius:20px;padding:5px}
+  .ps-tel img{border-radius:16px}
+  .ps-cinta-pista{gap:14px;animation-duration:45s}
+  @keyframes ps-cinta-webs{to{transform:translateX(calc(-50% - 7px))}}
+  .ps-pedidos:not(.ps-abierto) .ps-pedido:nth-child(n+6){display:none}
+  .ps-pedidos:not(.ps-abierto)+.ps-pedidos-mas{display:block}
   .ps-sello{flex-direction:column;align-items:flex-start}
   .ps-tabla thead th:first-child,.ps-tabla .ps-f td:first-child{display:none}
   .ps-tabla .ps-r td{display:table-cell;text-align:left;font-size:14px;font-weight:400;padding:12px 12px 2px;border-bottom:0}
@@ -367,6 +386,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
 @media (min-width:761px){ .ps-tabla .ps-r{display:none} }
 @media (prefers-reduced-motion:reduce){
   .td-cinta div{animation:none}
+  .ps-cinta-pista{animation:none}
   .ps-rev{opacity:1;transform:none;transition:none}
 }
 </style>
@@ -478,24 +498,34 @@ svg.ps-i{width:20px;height:20px;flex:none}
         <h2 class="ps-h2">Me lo pidieron <em>tantas veces</em> que lo hice</h2>
         <p class="ps-intro">Cada vez que muestro una web, llegan los mismos mensajes. Estos son algunos.</p>
       </div>
-      <p class="ps-cita">«¿Cómo hacés eso en Tiendanube?» · «<b>Hacete un curso</b>» · «¿Enseñás?»</p>
+      <p class="ps-cita">«¿Cómo lo hiciste?» · «Me pasás info» · «<b>Vendé un curso de esto</b>»</p>
     </div>
-    <div class="ps-car">
-      <div class="ps-car-pista" id="ps-pista">
-        <div class="ps-rv"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video 1</b><small>Acá va tu video</small>
-          <div class="ps-com"><i></i><div><span>Diseñadora de Tiendanube</span><p>¿Cómo hacés eso en Tiendanube?</p></div></div></div>
-        <div class="ps-rv"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video 2</b><small>Acá va tu video</small>
-          <div class="ps-com"><i></i><div><span>Emprendedora</span><p>Hacete un curso, te lo compro ya</p></div></div></div>
-        <div class="ps-rv"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video 3</b><small>Acá va tu video</small>
-          <div class="ps-com"><i></i><div><span>Diseñadora web</span><p>¿Enseñás? Quiero aprender a hacer esos bloques</p></div></div></div>
-        <div class="ps-rv"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video 4</b><small>Acá va tu video</small>
-          <div class="ps-com"><i></i><div><span>Dueña de tienda</span><p>Esto no lo vi en ninguna otra web</p></div></div></div>
-        <div class="ps-rv"><div class="ps-play"><svg><use href="#i-play"/></svg></div><b>Video 5</b><small>Acá va tu video</small>
-          <div class="ps-com"><i></i><div><span>Diseñador freelance</span><p>¿Con qué app hiciste eso? ¿O es código?</p></div></div></div>
-      </div>
-      <div class="ps-car-btns"><button type="button" data-dir="-1" aria-label="Anterior"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></svg></button><button type="button" data-dir="1" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="ps-pedidos" id="ps-pedidos">
+      <figure class="ps-pedido"><img src="img/pedidos/axel.jpg" alt="Comentario: Vende un curso de esto, sería el primero en pagarlo" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/tiendanube.jpg" alt="Comentario: Tiendanube comentó en mis videos" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/valen.jpg" alt="Comentario: Cómo hiciste para agregar que suban archivos" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/liria.jpg" alt="Comentario: Cómo lo hiciste" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/miniboss.jpg" alt="Comentario: Me mandás info" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/josefina.jpg" alt="Comentario: Esto es con Tiendanube, y con qué app" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/pasasinfo.jpg" alt="Comentario: Me pasás info" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/emprender.jpg" alt="Comentario: Muy buen laburo" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/crack.jpg" alt="Comentario: Crack" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/rocio.jpg" alt="Comentario: Muy buena" loading="lazy"></figure>
+      <figure class="ps-pedido"><img src="img/pedidos/facu.jpg" alt="Comentario: Lo cargás con un plugin propio" loading="lazy"></figure>
     </div>
+    <button type="button" class="ps-pedidos-mas" id="ps-pedidos-mas">Ver más comentarios</button>
+    <p class="ps-pedidos-nota">Comentarios reales de mis videos en Instagram y TikTok.</p>
   </div>
+</section>
+
+<!-- 6b · WEBS REALES -->
+<section class="ps-sec ps-webs">
+  <div class="ps-wrap">
+    <div class="ps-kick">Webs que diseñé</div>
+    <h2 class="ps-h2">Tiendas reales, <em>hechas en Tiendanube</em></h2>
+    <p class="ps-intro">Estas son algunas de las marcas que trabajaron conmigo. Todas en Tiendanube, ninguna parece una plantilla.</p>
+  </div>
+  <div class="ps-cinta-webs" aria-hidden="true"><div class="ps-cinta-pista"><div class="ps-tel"><img src="img/webs/damelo-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/cry-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/tacuba-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/wess-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/cellphie-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/lusso-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/drox-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/mastia-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/elike-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/franco-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/minerva-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/romea-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/damelo-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/cry-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/tacuba-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/wess-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/cellphie-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/lusso-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/drox-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/mastia-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/elike-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/franco-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/minerva-cel.jpg" alt="" loading="lazy"></div><div class="ps-tel"><img src="img/webs/romea-cel.jpg" alt="" loading="lazy"></div></div></div>
 </section>
 
 <!-- 5 · QUÉ VAS A APRENDER -->
@@ -616,7 +646,7 @@ svg.ps-i{width:20px;height:20px;flex:none}
       </article>
 
       <article class="ps-pack ps-pack-top">
-        <span class="ps-cinta">El más elegido</span>
+        <span class="ps-cinta">Recomendado</span>
         <div><small class="ps-et">Todo el Básico +</small><h3>Pro</h3><p class="ps-para">Todo el Básico más automatizaciones para armar más rápido.</p></div>
         <div><div class="ps-monto">$690.000</div><div class="ps-nota">Pago único</div></div>
         <ul>
@@ -742,24 +772,9 @@ svg.ps-i{width:20px;height:20px;flex:none}
   else if(IO){ var co=new IntersectionObserver(function(es,o){ if(es[0].isIntersecting&&!corriendo){o.disconnect(); setTimeout(ciclo,500);} },{threshold:.35}); co.observe(pc); }
   else ciclo();
 
-  /* ---- carrusel de comentarios ---- */
-  var pista=document.getElementById('ps-pista'), rv=[].slice.call(pista.children);
-  function paso(){return rv[1].offsetLeft-rv[0].offsetLeft;}
-  function mover(dir){
-    var max=pista.scrollWidth-pista.clientWidth;
-    if(dir>0&&pista.scrollLeft>=max-4) pista.scrollTo({left:0,behavior:'smooth'});
-    else pista.scrollBy({left:dir*paso(),behavior:'smooth'});
-  }
-  document.querySelectorAll('.ps-car-btns button').forEach(function(b){b.onclick=function(){mover(+b.getAttribute('data-dir'));};});
-  if(IO){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      var el=e.target;
-      if(e.isIntersecting&&e.intersectionRatio>.6){ setTimeout(function(){el.classList.add('ps-ver');},700); }
-      else el.classList.remove('ps-ver');
-    });},{root:pista,threshold:[0,.6,1]});
-    rv.forEach(function(x){io.observe(x);});
-  } else rv.forEach(function(x){x.classList.add('ps-ver');});
-  setInterval(function(){ mover(1); },3800);
+  /* ---- comentarios: ver más en celular ---- */
+  var pm=document.getElementById('ps-pedidos-mas');
+  if(pm) pm.onclick=function(){document.getElementById('ps-pedidos').classList.add('ps-abierto'); pm.style.display='none';};
 })();
 </script>
 </body>
